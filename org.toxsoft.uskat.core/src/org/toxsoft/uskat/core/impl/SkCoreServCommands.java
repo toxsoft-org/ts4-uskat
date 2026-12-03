@@ -130,9 +130,9 @@ public class SkCoreServCommands
        * constraints.
        */
     }
-    // TODO: 2025-10-24 mvk under develop
-    return ba().baCommands().testCommand( aCmdGwid, aAuthorSkid, aArgs );
-    // return ValidationResult.SUCCESS;
+    ValidationResult retValue = ba().baCommands().testCommand( aCmdGwid, aAuthorSkid, aArgs );
+    logger().info( FMT_LOG_TEST_COMMAND_RESULT, aCmdGwid, retValue );
+    return retValue;
   };
 
   /**
@@ -285,7 +285,9 @@ public class SkCoreServCommands
   @Override
   public ISkCommand sendCommand( Gwid aCmdGwid, Skid aAuthorSkid, IOptionSet aArgs ) {
     checkThread();
-    TsValidationFailedRtException.checkError( svs.validator().canSendCommand( aCmdGwid, aAuthorSkid, aArgs ) );
+    ISkCommandServiceValidator validator = svs.validator();
+    ValidationResult result = validator.canSendCommand( aCmdGwid, aAuthorSkid, aArgs );
+    TsValidationFailedRtException.checkError( result );
     // send command
     SkCommand cmd = ba().baCommands().sendCommand( aCmdGwid, aAuthorSkid, aArgs );
     if( !cmd.isComplete() ) {

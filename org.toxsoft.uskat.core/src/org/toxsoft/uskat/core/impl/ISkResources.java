@@ -84,6 +84,7 @@ interface ISkResources {
   String FMT_ERR_UNEXPECTED_EXECUTION     = Messages.getString( "FMT_ERR_UNEXPECTED_EXECUTION" );
   String FMT_LOG_WARN_NO_STATE_CHANGE_CMD = Messages.getString( "FMT_LOG_WARN_NO_STATE_CHANGE_CMD" );
   String FMT_ERR_UNEXPECTED_TESTING       = Messages.getString( "FMT_ERR_UNEXPECTED_TESTING" );
+  String FMT_LOG_TEST_COMMAND_RESULT      = "canSendCommand(...): test %s result = %s";
 
   /**
    * {@link SkCoreServLinks}
