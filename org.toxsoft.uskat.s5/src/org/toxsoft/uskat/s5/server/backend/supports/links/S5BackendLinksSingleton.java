@@ -308,7 +308,7 @@ public class S5BackendLinksSingleton
     // Пост-интерсепция
     retValue = callAfterGetAllLinksRev( interceptors, aRightSkid, retValue );
 
-    return retValue;
+    return (retValue == null ? IMap.EMPTY : retValue);
 
   }
 

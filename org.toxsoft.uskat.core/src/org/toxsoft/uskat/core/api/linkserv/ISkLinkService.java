@@ -78,9 +78,10 @@ public interface ISkLinkService
    * Returns all reverse links of the specified object.
    *
    * @param aRightSkid {@link Skid} - the object SKID
-   * @return {@link IMap}&lt;{@link Gwid},{@link ISkidList}&gt; - the map "abstract link GWID" - "left objects SKIDs"
+   * @return {@link IMap}&lt;{@link Gwid},{@link IDtoLinkRev}&gt; - map "link's abstract GWID" - "reverse link"
+   * @throws TsNullArgumentRtException any argument = <code>null</code>
    */
-  // FIXME IMap<Gwid, ISkidList> getAllLinksRev( Skid aRightSkid );
+  IMap<Gwid, IDtoLinkRev> getAllLinksRev( Skid aRightSkid );
 
   /**
    * Changes the right objects of the specified link.

@@ -513,10 +513,12 @@ public class SkCoreServLinks
   }
 
   // @Override
-  // FIXME public IMap<Gwid, ISkidList> getAllLinksRev( Skid aRightSkid ) {
-  // // TODO реализовать SkCoreServLinks.getAllLinksRev()
-  // throw new TsUnderDevelopmentRtException( "SkCoreServLinks.getAllLinksRev()" );
-  // }
+  @Override
+  public IMap<Gwid, IDtoLinkRev> getAllLinksRev( Skid aRightSkid ) {
+    TsNullArgumentRtException.checkNull( aRightSkid );
+    IMap<Gwid, IDtoLinkRev> retValue = ba().baLinks().getAllLinksRev( aRightSkid );
+    return retValue;
+  }
 
   @Override
   public IDtoLinkFwd defineLink( Skid aLeftSkid, String aLinkId, ISkidList aRemovedSkids, ISkidList aAddedSkids ) {

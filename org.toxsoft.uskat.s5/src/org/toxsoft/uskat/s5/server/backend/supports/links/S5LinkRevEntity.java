@@ -6,6 +6,7 @@ import static org.toxsoft.uskat.s5.server.backend.supports.links.IS5Resources.*;
 import java.io.*;
 import java.sql.*;
 
+import org.toxsoft.core.tslib.coll.impl.*;
 import org.toxsoft.core.tslib.gw.gwid.*;
 import org.toxsoft.core.tslib.gw.skid.*;
 import org.toxsoft.core.tslib.utils.*;
@@ -188,7 +189,9 @@ public abstract class S5LinkRevEntity
   //
   @Override
   public String toString() {
-    return id.toString();
+    return id.classId() + '[' + TsCollectionsUtils.countableCollectionToString( leftSkids() ) + "]$link(" + linkId() //$NON-NLS-1$
+        + ") <-- [" + rightSkid().toString() + ']'; //$NON-NLS-1$
+
   }
 
   @Override
